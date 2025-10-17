@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BMC — خدمات ودورات</title>
+  <meta name="description" content="BMC - صديقك المهني الأول. دورات، خدمات كتابة السير، تسجيل امتحانات، تحوّل رقمي وذكاء اصطناعي للمؤسسات الصحية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b6fb5;
+      --blue-2:#1280d6;
+      --muted:#5b6472;
+      --bg:#f7fafc;
+      --card:#ffffff;
+      --accent:#06a6ff;
+      --max-width:1100px;
+      --radius:12px;
+      --shadow:0 6px 18px rgba(11,27,33,0.06);
+      --shadow-sm:0 2px 10px rgba(11,27,33,0.05);
+      color-scheme: light;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Cairo, Poppins, system-ui, Arial;
+      background:var(--bg);
+      color:#0b1721;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+      outline:3px solid rgba(6,166,255,.5);
+      outline-offset:2px;
+      border-radius:8px;
+    }
+    img{max-width:100%;height:auto;display:block}
+
+    @media (prefers-reduced-motion: no-preference){
+      .smooth{scroll-behavior:smooth}
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:16px}
+
+    header{background:linear-gradient(90deg,var(--blue),var(--blue-2));color:#fff;padding:14px 0}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--blue);font-weight:700;box-shadow:var(--shadow-sm)}
+    .brand h1{margin:0;font-size:1.08rem}
+    .brand p{margin:0;font-size:0.82rem;opacity:0.95}
+
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{background:#fff;color:var(--blue);padding:9px 12px;border-radius:10px;font-weight:600;border:1px solid rgba(0,0,0,.04);cursor:pointer;box-shadow:var(--shadow-sm)}
+    .btn:hover{filter:brightness(0.98)}
+    .btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.22);box-shadow:none}
+    .btn.alt:hover{background:rgba(255,255,255,0.08)}
+    .lang-toggle{background:transparent;border:1px solid rgba(255,255,255,0.22);padding:7px 10px;border-radius:10px;color:#fff;cursor:pointer}
+    .lang-toggle:hover{background:rgba(255,255,255,0.08)}
+
+    /* Social bar in header */
+    .social-bar{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap
+    }
+    .social-link{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:36px;height:36px;border-radius:50%;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.22);
+      transition:transform .15s ease, background .2s ease;
+    }
+    .social-link:hover{ background:rgba(255,255,255,0.2); transform:translateY(-1px) }
+    .social-link svg{ width:18px;height:18px; fill:#fff }
+    .social-link[aria-label*="YouTube"] svg{ fill:#fff }
+    .social-link[aria-label*="TikTok"] svg{ fill:#fff }
+
+    .hero{padding:22px 0;display:flex;gap:20px;align-items:center}
+    .hero-left{flex:1}
+    .hero-right{width:320px}
+    .hero h2{margin:0;font-size:1.5rem}
+    .hero p{color:rgba(255,255,255,0.95);margin-top:8px}
+    .cta-row{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+    .section{margin:26px 0}
+    .section h3{margin:0 0 12px 0;font-size:1.02rem}
+
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .card{background:var(--card);padding:12px;border-radius:10px;box-shadow:var(--shadow)}
+    .card .tag{display:inline-block;padding:6px 8px;border-radius:8px;background:#eef6fb;color:var(--blue);font-weight:600;font-size:0.78rem}
+    .small{font-size:0.92rem;color:var(--muted)}
+
+    .slider{position:relative;margin-top:8px}
+    .slides{
+      display:flex;gap:12px;overflow-x:auto;padding:0 2px 10px 2px;
+      scroll-snap-type:x mandatory;
+    }
+    .slides::-webkit-scrollbar{height:8px}
+    .slides::-webkit-scrollbar-thumb{background:#d7e5f3;border-radius:8px}
+    .slide{min-width:260px;flex:0 0 auto;scroll-snap-align:start}
+    .slide > img{border-radius:8px;aspect-ratio:3/1.6;object-fit:cover}
+
+    .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+    .service{display:flex;gap:12px;align-items:flex-start}
+    .ico{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;display:grid;place-items:center;font-weight:700;box-shadow:var(--shadow-sm)}
+
+    .posts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .post{background:var(--card);padding:10px;border-radius:10px;box-shadow:var(--shadow-sm)}
+    .post audio, .post video{width:100%;border-radius:8px}
+
+    .share{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .share a, .share button{padding:6px 10px;border-radius:8px;font-size:0.9rem;background:#f1f5f9;border:1px solid #e2e8f0;cursor:pointer}
+    .share a:hover, .share button:hover{background:#e8eef5}
+
+    .contact{display:flex;flex-direction:column;gap:10px}
+    .input,textarea{padding:10px;border-radius:8px;border:1px solid #e2e8f0;font-size:0.95rem;background:#fff}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+
+    footer{padding:18px 0;color:var(--muted)}
+
+    @media (max-width:700px){
+      .container{padding:14px}
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero-right{width:100%}
+      .cards,.service-grid,.posts-grid{gap:10px}
+      .card{padding:10px}
+    }
+
+    :root.ltr{direction:ltr}
+    :root.ltr header .topbar{flex-direction:row}
+
+    .floating-wrap{
+      position:fixed;
+      inset-inline-start:0;
+      inset-block-end:20px;
+      z-index:9999;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      padding-inline-start:0;
+    }
+
+    .slide-tab{
+      --tab-bg:#ffffff;
+      --tab-color:#0b6fb5;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--tab-color);
+      background:var(--tab-bg);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(0,0,0,0.06);
+      border-radius:999px 10px 10px 999px;
+      padding:8px 12px 8px 14px;
+      min-height:48px;
+      transform:translateX(-72%);
+      transition:transform .28s ease, box-shadow .2s ease, background .2s ease;
+      cursor:pointer;
+      user-select:none;
+      touch-action:pan-y;
+      width:max-content;
+      max-width:86vw;
+    }
+    .slide-tab:is(:hover,:focus-within,.open){ transform:translateX(0); box-shadow:0 10px 24px rgba(11,27,33,0.14) }
+    .slide-tab:active{ transform:translateX(-2%) }
+    .tab-head{
+      width:44px;height:44px;border-radius:50%;
+      display:grid;place-items:center;
+      color:#fff;font-weight:700;
+      flex:0 0 44px;
+    }
+    .tab-label{ white-space:nowrap;font-weight:700;font-size:.95rem }
+    .tab-sub{ font-size:.82rem;color:var(--muted);margin-inline-start:6px;white-space:nowrap }
+
+    .tab-wa .tab-head{ background:#25D366 }
+    .tab-wa{ --tab-color:#0e5a2f }
+    .tab-cat .tab-head{ background:linear-gradient(135deg,var(--blue),var(--blue-2)) }
+    .tab-cat{ --tab-color:var(--blue) }
+
+    html[dir="rtl"] .slide-tab{ border-radius:10px 999px 999px 10px; padding:8px 14px 8px 12px }
+
+    @media (max-width:420px){
+      .slide-tab{ transform:translateX(-66%) }
+      .tab-label{ font-size:.9rem }
+      .tab-sub{ display:none }
+    }
+
+    :root.ltr .floating-wrap{ inset-inline-start:auto; inset-inline-end:0 }
+    :root.ltr .slide-tab{ transform:translateX(72%) }
+    :root.ltr .slide-tab:is(:hover,:focus-within,.open){ transform:translateX(0) }
+    :root.ltr .slide-tab:active{ transform:translateX(2%) }
+  </style>
+</head>
+<body class="smooth">
+  <a href="#main" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">تجاوز إلى المحتوى</a>
+
+  <header role="banner">
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">BMC</div>
+        <div>
+          <h1 id="brand-title">مجتمع Best Medical</h1>
+          <p id="brand-sub">BMC — الصديق المهني الأول للكوادر الصحية</p>
+        </div>
+      </div>
+
+      <!-- Social icons bar -->
+      <nav class="social-bar" aria-label="روابط منصات التواصل">
+        <a class="social-link" id="fbLink" href="#" target="_blank" rel="noopener" aria-label="Facebook">
+          <!-- Facebook SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 5 3.66 9.15 8.44 9.93v-7.02H7.96V12.1h2.34v-2.1c0-2.3 1.37-3.57 3.47-3.57.99 0 2.03.18 2.03.18v2.24h-1.14c-1.12 0-1.47.7-1.47 1.42v1.83h2.5l-.4 2.88h-2.1V22c4.78-.78 8.44-4.93 8.44-9.93z"/></svg>
+        </a>
+        <a class="social-link" id="igLink" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+          <!-- Instagram SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm5.75-3.25a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z"/></svg>
+        </a>
+        <a class="social-link" id="liLink" href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <!-- LinkedIn SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.78 2.66 4.78 6.1V23h-4v-5.9c0-1.41-.02-3.22-1.96-3.22-1.96 0-2.26 1.53-2.26 3.12V23h-4z"/></svg>
+        </a>
+        <a class="social-link" id="xLink" href="#" target="_blank" rel="noopener" aria-label="X">
+          <!-- X (Twitter) SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 3H22l-7.9 9.02L22.7 21h-5.8l-4.54-5.4L6.2 21H2l8.64-9.87L1.5 3h5.9l4.18 5.03L19.6 3z"/></svg>
+        </a>
+        <a class="social-link" id="ttLink" href="#" target="_blank" rel="noopener" aria-label="TikTok">
+          <!-- TikTok SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.5a6.7 6.7 0 0 1-4.9-2.1v8.3a7.7 7.7 0 1 1-6.7-7.6v3.1a4.6 4.6 0 1 0 3.3 4.4V1h3.1a6.7 6.7 0 0 0 5.2 5.1V8.5z"/></svg>
+        </a>
+        <a class="social-link" id="ytLink" href="#" target="_blank" rel="noopener" aria-label="YouTube">
+          <!-- YouTube SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.3 3.5 12 3.5 12 3.5s-7.3 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2.1.6 9.4.6 9.4.6s7.3 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+        </a>
+      </nav>
+
+      <div class="controls">
+        <button class="lang-toggle" id="toggleLang" aria-label="Toggle language">English</button>
+        <a class="btn" href="#catalog">الكتالوج</a>
+        <a class="btn alt" href="mailto:info@bestmedicalcommunity.com" aria-label="Email contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="container hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h2 id="hero-title">تعلّم، تميّز، وارتقِ بمسيرتك المهنية الصحية</h2>
+        <p id="hero-sub">من طالب جامعي إلى محترف صحي. دورات متخصصة. خدمات كتابة السيرة الذاتية. تسجيل امتحانات مهنية. حلول الذكاء الاصطناعي للمؤسسات.</p>
+        <div class="cta-row" role="group" aria-label="Calls to action">
+          <a class="btn" href="#courses" id="cta-courses">تصفح الكورسات</a>
+          <a class="btn alt" href="https://wa.me/249906933335?text=مرحبا%20BMC%20أرغب%20بمعلومات" id="cta-contact" rel="noopener">تواصل عبر واتساب</a>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <img loading="lazy" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='280'><rect rx='14' width='100%' height='100%' fill='%23eaf6ff' /></svg>" alt="">
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <!-- Courses -->
+    <section id="courses" class="section" aria-labelledby="courses-title">
+      <h3 id="courses-title">الكورسات / Courses</h3>
+      <div class="slider card" role="region" aria-label="Course carousel">
+        <div class="slides" id="courseSlides" tabindex="0" aria-label="Use arrow keys to scroll">
+          <!-- Slide 1 -->
+          <article class="slide card" data-lang-ar-title="كورس التحضير للامتحانات المهنية" data-lang-en-title="Professional Exam Prep">
+            <img loading="lazy" src="https://via.placeholder.com/600x320?text=Course+1" alt="صورة كورس: التحضير للامتحانات">
+            <h4 class="lang-ar">كورس التحضير للامتحانات المهنية</h4>
+            <h4 class="lang-en" style="display:none">Professional Exam Prep</h4>
+            <p class="small lang-ar">إعداد شامل لاختبارات OET وIELTS وDataflow.</p>
+            <p class="small lang-en" style="display:none">Comprehensive preparation for OET, IELTS, and Dataflow.</p>
+            <div style="margin-top:8px"><a class="btn" href="#" aria-label="اعرف المزيد عن الكورس 1">اعرف المزيد</a></div>
+          </article>
+          <!-- Slide 2 -->
+          <article class="slide card" data-lang-ar-title="كتابة السيرة الذاتية للمهن الصحية" data-lang-en-title="Healthcare CV Writing">
+            <img loading="lazy" src="https://via.placeholder.com/600x320?text=Course+2" alt="صورة كورس: كتابة السيرة الذاتية">
+            <h4 class="lang-ar">كتابة السيرة الذاتية والمقابلات</h4>
+            <h4 class="lang-en" style="display:none">CVs & Interview Prep</h4>
+            <p class="small lang-ar">سير احترافية متوافقة مع نظام ATS ومخصصة لكل سوق.</p>
+            <p class="small lang-en" style="display:none">ATS-optimized CVs tailored per market.</p>
+            <div style="margin-top:8px"><a class="btn" href="#" aria-label="اعرف المزيد عن الكورس 2">اعرف المزيد</a></div>
+          </article>
+          <!-- Slide 3 -->
+          <article class="slide card" data-lang-ar-title="تحول المستشفيات للذكاء الاصطناعي" data-lang-en-title="AI Transformation for Hospitals">
+            <img loading="lazy" src="https://via.placeholder.com/600x320?text=Course+3" alt="صورة كورس: الذكاء الاصطناعي للمؤسسات الصحية">
+            <h4 class="lang-ar">الذكاء الاصطناعي للمؤسسات الصحية</h4>
+            <h4 class="lang-en" style="display:none">AI for Healthcare Institutions</h4>
+            <p class="small lang-ar">حملات تقييمية وتدريب إداري وتقني لتبنّي حلول AI.</p>
+            <p class="small lang-en" style="display:none">Assessment and training for AI adoption.</p>
+            <div style="margin-top:8px"><a class="btn" href="#" aria-label="اعرف المزيد عن الكورس 3">اعرف المزيد</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section" aria-labelledby="services-title">
+      <h3 id="services-title">الخدمات المهنية / Professional Services</h3>
+      <div class="service-grid">
+        <div class="card service">
+          <div class="ico" aria-hidden="true">CV</div>
+          <div>
+            <div class="tag" aria-label="CV and ATS">CV & ATS</div>
+            <p class="small lang-ar">سيرة مهنية للقطر، أستراليا، أيرلندا، السعودية، الإمارات، عمان، الكويت، كندا، أمريكا، وبريطانيا.</p>
+            <p class="small lang-en" style="display:none">CVs optimized for Qatar, Australia, Ireland, Saudi, UAE, Oman, Kuwait, Canada, USA, UK.</p>
+          </div>
+        </div>
+
+        <div class="card service">
+          <div class="ico" aria-hidden="true">EX</div>
+          <div>
+            <div class="tag">Exam Registration</div>
+            <p class="small lang-ar">حجز OET، IELTS، Dataflow، Mumaris+، وامتحانات الهيئة السعودية.</p>
+            <p class="small lang-en" style="display:none">Register OET, IELTS, Dataflow, Mumaris+, Saudi Commission exams.</p>
+          </div>
+        </div>
+
+        <div class="card service">
+          <div class="ico" aria-hidden="true">AI</div>
+          <div>
+            <div class="tag">AI for Health</div>
+            <p class="small lang-ar">تقييم البنية، ورشة عمل، وتنفيذ حلول ذكية للمؤسسات الصحية.</p>
+            <p class="small lang-en" style="display:none">Assessment, workshops and implementation of intelligent solutions.</p>
+          </div>
+        </div>
+
+        <div class="card service">
+          <div class="ico" aria-hidden="true">ED</div>
+          <div>
+            <div class="tag">Academic Programs</div>
+            <p class="small lang-ar">تقديم كورسات على مستوى المعاهد والجامعات والجمعيات الطبية.</p>
+            <p class="small lang-en" style="display:none">Courses for institutes, universities and medical associations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Contact -->
+    <section id="catalog" class="section card" aria-labelledby="catalog-title">
+      <h3 id="catalog-title">الكتالوج والتواصل / Catalog & Contact</h3>
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div style="flex:1;min-width:260px">
+          <p class="small lang-ar">اطّلع على الكتالوج الكامل عبر الواتساب أو تواصل مباشر للحجوزات.</p>
+          <p class="small lang-en" style="display:none">View full catalog via WhatsApp or contact us for bookings.</p>
+          <p class="small"><strong>واتساب:</strong> <a href="https://wa.me/249906933335" rel="noopener">+249 90 693 3335</a></p>
+          <p class="small">كتالوج مباشر: <a href="https://wa.me/c/249906933335" rel="noopener">https://wa.me/c/249906933335</a></p>
+        </div>
+        <div style="min-width:260px;flex:1">
+          <form class="contact" aria-label="Contact form" onsubmit="event.preventDefault();handleContactSubmit();">
+            <label class="sr-only" for="emailInput">البريد الإلكتروني / Email</label>
+            <input id="emailInput" class="input" type="email" placeholder="البريد الإلكتروني / Email" required inputmode="email" autocomplete="email">
+
+            <div class="row">
+              <label class="sr-only" for="nameInput">الاسم / Name</label>
+              <input id="nameInput" class="input" type="text" placeholder="الاسم / Name" required autocomplete="name">
+
+              <label class="sr-only" for="phoneInput">رقم الهاتف / Phone</label>
+              <input id="phoneInput" class="input" type="tel" placeholder="رقم الهاتف / Phone" value="+249906933335" autocomplete="tel">
+            </div>
+
+            <label class="sr-only" for="msgInput">رسالتك / Message</label>
+            <textarea id="msgInput" rows="3" class="input" placeholder="رسالتك / Message"></textarea>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" type="submit">أرسل</button>
+              <a class="btn alt" href="https://wa.me/249906933335?text=أرغب%20بخدمات%20BMC" rel="noopener">تواصل عبر واتساب</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily posts -->
+    <section id="posts" class="section" aria-labelledby="posts-title">
+      <h3 id="posts-title">المنشورات اليومية / Daily Posts</h3>
+      <div class="posts-grid">
+        <article class="post" aria-labelledby="post1-title">
+          <h4 id="post1-title" class="lang-ar">نصيحة اليوم: إدارة وقت الدراسة</h4>
+          <h4 class="lang-en" style="display:none">Tip: Study time management</h4>
+          <p class="small">قواعد عملية لتنظيم جلسات المذاكرة.</p>
+          <div class="share" aria-label="خيارات المشاركة">
+            <button type="button" class="share-any">مشاركة</button>
+            <a href="#" class="share-fb" aria-label="Share on Facebook">فيسبوك</a>
+            <a href="#" class="share-li" aria-label="Share on LinkedIn">لينكدإن</a>
+            <a href="#" class="share-x" aria-label="Share on X">X</a>
+          </div>
+        </article>
+
+        <article class="post" aria-labelledby="post2-title">
+          <h4 id="post2-title" class="lang-ar">البودكاست: مقابلة مع صديق مهني</h4>
+          <h4 class="lang-en" style="display:none">Podcast: Interview</h4>
+          <audio controls preload="none" loading="lazy" src="https://www.w3schools.com/html/horse.mp3">
+            متصفحك لا يدعم تشغيل الصوت.
+          </audio>
+          <div class="share" aria-label="خيارات المشاركة">
+            <button type="button" class="share-any">مشاركة</button>
+            <a href="#" class="share-fb" aria-label="Share on Facebook">فيسبوك</a>
+            <a href="#" class="share-li" aria-label="Share on LinkedIn">لينكدإن</a>
+            <a href="#" class="share-x" aria-label="Share on X">X</a>
+          </div>
+        </article>
+
+        <article class="post" aria-labelledby="post3-title">
+          <h4 id="post3-title" class="lang-ar">فيديو تعليمي قصير</h4>
+          <h4 class="lang-en" style="display:none">Short tutorial video</h4>
+          <video controls preload="none" playsinline loading="lazy" src="https://www.w3schools.com/html/mov_bbb.mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <div class="share" aria-label="خيارات المشاركة">
+            <button type="button" class="share-any">مشاركة</button>
+            <a href="#" class="share-fb" aria-label="Share on Facebook">فيسبوك</a>
+            <a href="#" class="share-li" aria-label="Share on LinkedIn">لينكدإن</a>
+            <a href="#" class="share-x" aria-label="Share on X">X</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" role="contentinfo">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>Best Medical Community</strong>
+        <div class="small">© 2025 جميع الحقوق محفوظة</div>
+      </div>
+      <div class="small">البريد: info@bestmedicalcommunity.com · واتساب: +249906933335</div>
+    </div>
+  </footer>
+
+  <!-- Floating slide-in WhatsApp & Catalog tabs -->
+  <div class="floating-wrap" aria-label="Quick actions">
+    <!-- WhatsApp -->
+    <button class="slide-tab tab-wa" id="waTab" aria-expanded="false" aria-controls="waLink">
+      <span class="tab-head" aria-hidden="true">WA</span>
+      <span class="tab-label">تواصل واتساب</span>
+      <span class="tab-sub">+249 90 693 3335</span>
+    </button>
+    <a id="waLink" class="sr-only" href="https://wa.me/249906933335?text=مرحبا%20BMC%20أرغب%20بمعلومات" rel="noopener" tabindex="-1">WhatsApp</a>
+
+    <!-- Catalog -->
+    <button class="slide-tab tab-cat" id="catTab" aria-expanded="false" aria-controls="catLink">
+      <span class="tab-head" aria-hidden="true">CT</span>
+      <span class="tab-label">كتالوج المنتجات</span>
+      <span class="tab-sub">عرض سريع</span>
+    </button>
+    <a id="catLink" class="sr-only" href="https://wa.me/c/249906933335" rel="noopener" tabindex="-1">Catalog</a>
+  </div>
+
+  <script>
+    // Utility: screen-reader-only class
+    (function addSrOnly(){
+      const css = `.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}`;
+      const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+    })();
+
+    // Your social profiles (EDIT THESE URLs)
+    const socialProfiles = {
+      facebook: 'https://www.facebook.com/yourpage',
+      instagram: 'https://www.instagram.com/yourprofile',
+      linkedin: 'https://www.linkedin.com/company/yourcompany',
+      x: 'https://x.com/yourhandle',
+      tiktok: 'https://www.tiktok.com/@yourhandle',
+      youtube: 'https://www.youtube.com/@yourchannel'
+    };
+
+    // Bind social links in header
+    (function bindSocial(){
+      const map = {
+        fbLink: socialProfiles.facebook,
+        igLink: socialProfiles.instagram,
+        liLink: socialProfiles.linkedin,
+        xLink: socialProfiles.x,
+        ttLink: socialProfiles.tiktok,
+        ytLink: socialProfiles.youtube
+      };
+      Object.entries(map).forEach(([id,url])=>{
+        const a = document.getElementById(id);
+        if(a && url) a.href = url;
+        if(a && !url) a.setAttribute('aria-disabled','true');
+      });
+    })();
+
+    const toggle = document.getElementById('toggleLang');
+    const root = document.documentElement;
+    let isEn = false; // default Arabic
+
+    const strings = {
+      ar: {
+        title:'Best Medical Community (BMC) — خدمات ودورات',
+        meta:'BMC - صديقك المهني الأول. دورات، خدمات كتابة السير، تسجيل امتحانات، تحوّل رقمي وذكاء اصطناعي للمؤسسات الصحية.',
+        brandTitle:'مجتمع Best Medical',
+        brandSub:'BMC — الصديق المهني الأول للكوادر الصحية',
+        heroTitle:'تعلّم، تميّز، وارتقِ بمسيرتك المهنية الصحية',
+        heroSub:'من طالب جامعي إلى محترف صحي. دورات متخصصة. خدمات كتابة السيرة الذاتية. تسجيل امتحانات مهنية. حلول الذكاء الاصطناعي للمؤسسات.',
+        ctaCourses:'تصفح الكورسات',
+        ctaContact:'تواصل عبر واتساب',
+        toggleLabel:'English',
+        waTab:'تواصل واتساب',
+        waSub:'+249 90 693 3335',
+        catTab:'كتالوج المنتجات',
+        catSub:'عرض سريع',
+        shareAny:'مشاركة',
+        shareOn:'مشاركة على'
+      },
+      en: {
+        title:'Best Medical Community (BMC) — Services & Courses',
+        meta:'BMC—your first professional friend. Courses, CV writing, exam registration, and AI for healthcare organizations.',
+        brandTitle:'Best Medical Community',
+        brandSub:'BMC — your first professional friend in healthcare',
+        heroTitle:'Learn, excel, and advance your healthcare career',
+        heroSub:'From first-year students to experts. Courses, CV services, exam registration, and AI solutions.',
+        ctaCourses:'Explore Courses',
+        ctaContact:'Contact via WhatsApp',
+        toggleLabel:'العربية',
+        waTab:'WhatsApp Chat',
+        waSub:'+249 90 693 3335',
+        catTab:'Catalog',
+        catSub:'Quick view',
+        shareAny:'Share',
+        shareOn:'Share on'
+      }
+    };
+
+    function updateMetaDescription(text){
+      let meta = document.querySelector('meta[name="description"]');
+      if(!meta){
+        meta = document.createElement('meta');
+        meta.name = 'description';
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute('content', text);
+    }
+
+    function setLang(en, persist=true){
+      isEn = !!en;
+      const s = isEn ? strings.en : strings.ar;
+
+      root.lang = isEn ? 'en' : 'ar';
+      root.dir = isEn ? 'ltr' : 'rtl';
+
+      document.title = s.title;
+      updateMetaDescription(s.meta);
+
+      document.getElementById('brand-title').textContent = s.brandTitle;
+      document.getElementById('brand-sub').textContent = s.brandSub;
+      document.getElementById('hero-title').textContent = s.heroTitle;
+      document.getElementById('hero-sub').textContent = s.heroSub;
+      document.getElementById('cta-courses').textContent = s.ctaCourses;
+      document.getElementById('cta-contact').textContent = s.ctaContact;
+      toggle.textContent = s.toggleLabel;
+
+      document.querySelector('#waTab .tab-label').textContent = s.waTab;
+      document.querySelector('#waTab .tab-sub').textContent = s.waSub;
+      document.querySelector('#catTab .tab-label').textContent = s.catTab;
+      document.querySelector('#catTab .tab-sub').textContent = s.catSub;
+
+      document.body.style.fontFamily = isEn ? 'Poppins, Cairo, system-ui' : 'Cairo, Poppins, system-ui';
+
+      document.querySelectorAll('.lang-ar').forEach(el=>el.style.display = isEn ? 'none' : 'block');
+      document.querySelectorAll('.lang-en').forEach(el=>el.style.display = isEn ? 'block' : 'none');
+
+      // Update text of share-any buttons
+      document.querySelectorAll('.share-any').forEach(btn=>btn.textContent = s.shareAny);
+
+      root.classList.toggle('ltr', isEn);
+
+      if(persist){
+        try{ localStorage.setItem('bmc_lang', isEn ? 'en' : 'ar'); }catch{}
+      }
+    }
+
+    document.getElementById('toggleLang').addEventListener('click', ()=>setLang(!isEn));
+
+    (function initLang(){
+      let saved;
+      try{ saved = localStorage.getItem('bmc_lang'); }catch{}
+      const browserLang = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+      setLang(saved ? saved === 'en' : browserLang !== 'ar', false);
+    })();
+
+    // Slider keyboard
+    const slides = document.getElementById('courseSlides');
+    slides.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') slides.scrollBy({left:260,behavior:'smooth'});
+      if(e.key === 'ArrowLeft') slides.scrollBy({left:-260,behavior:'smooth'});
+    });
+
+    // Contact submit -> WhatsApp
+    function handleContactSubmit(){
+      const name = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const msg = document.getElementById('msgInput').value.trim();
+
+      const text = isEn
+        ? `Hello BMC, I'm ${name}. Email: ${email}, Phone: ${phone}. Message: ${msg || '(no message)'}`
+        : `مرحباً BMC، أنا ${name}. البريد: ${email}، الهاتف: ${phone}. الرسالة: ${msg || '(بدون رسالة)'}`;
+
+      const wa = `https://wa.me/249906933335?text=${encodeURIComponent(text)}`;
+      window.open(wa, '_blank', 'noopener,noreferrer');
+
+      alert(isEn ? 'Opening WhatsApp with your message…' : 'سيتم فتح واتساب مع رسالتك…');
+    }
+    window.handleContactSubmit = handleContactSubmit;
+
+    // Floating tabs behavior
+    const waTab = document.getElementById('waTab');
+    const catTab = document.getElementById('catTab');
+    const waLink = document.getElementById('waLink');
+    const catLink = document.getElementById('catLink');
+
+    function openTab(tabEl, expanded){
+      tabEl.classList.toggle('open', expanded);
+      tabEl.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+
+    function activateTab(tabEl, linkEl){
+      if(tabEl.classList.contains('open')){
+        window.open(linkEl.href, '_blank', 'noopener,noreferrer');
+        openTab(tabEl, false);
+      }else{
+        openTab(tabEl, true);
+        setTimeout(()=>tabEl.focus(), 0);
+      }
+    }
+
+    waTab.addEventListener('click', ()=>activateTab(waTab, waLink));
+    catTab.addEventListener('click', ()=>activateTab(catTab, catLink));
+    [waTab, catTab].forEach(tab=>{
+      tab.setAttribute('role','button');
+      tab.setAttribute('tabindex','0');
+      tab.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          tab.click();
+        }
+        if(e.key === 'Escape'){
+          openTab(tab, false);
+        }
+      });
+      let startX = null;
+      tab.addEventListener('touchstart', (e)=>{ startX = e.touches[0].clientX }, {passive:true});
+      tab.addEventListener('touchend', (e)=>{
+        if(startX===null) return;
+        const endX = (e.changedTouches[0]||{}).clientX || startX;
+        const delta = endX - startX;
+        const rtl = document.documentElement.dir === 'rtl';
+        const openGesture = rtl ? delta > 20 : delta < -20;
+        const closeGesture = rtl ? delta < -20 : delta > 20;
+        if(openGesture) openTab(tab, true);
+        if(closeGesture) openTab(tab, false);
+        startX = null;
+      }, {passive:true});
+      tab.addEventListener('mouseleave', ()=>setTimeout(()=>openTab(tab,false), 300));
+    });
+
+    function closeSiblings(current){
+      [waTab, catTab].forEach(t=>{ if(t!==current) openTab(t,false) });
+    }
+    waTab.addEventListener('mouseenter', ()=>{ openTab(waTab,true); closeSiblings(waTab) });
+    catTab.addEventListener('mouseenter', ()=>{ openTab(catTab,true); closeSiblings(catTab) });
+
+    document.addEventListener('click', (e)=>{
+      if(!waTab.contains(e.target) && !catTab.contains(e.target)){
+        openTab(waTab,false); openTab(catTab,false);
+      }
+    }, true);
+
+    // Share buttons logic
+    function buildShareUrls({url, text, title}){
+      const u = encodeURIComponent(url);
+      const t = encodeURIComponent(text || title || document.title);
+      const ti = encodeURIComponent(title || text || document.title);
+
+      return {
+        facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+        x: `https://x.com/intent/tweet?url=${u}&text=${t}`
+      };
+    }
+
+    function setupShareForPosts(){
+      const articles = document.querySelectorAll('.post');
+      articles.forEach(post=>{
+        const titleEl = post.querySelector('h4');
+        const title = titleEl ? titleEl.textContent.trim() : document.title;
+        const url = location.href.split('#')[0] + '#' + (post.id || title.replace(/\s+/g,'-'));
+        if(!post.id){ post.id = title.replace(/\s+/g,'-'); }
+
+        const shareAny = post.querySelector('.share-any');
+        const fb = post.querySelector('.share-fb');
+        const li = post.querySelector('.share-li');
+        const x = post.querySelector('.share-x');
+
+        const shareUrls = buildShareUrls({url, title});
+
+        if(fb) fb.href = shareUrls.facebook;
+        if(li) li.href = shareUrls.linkedin;
+        if(x) x.href = shareUrls.x;
+
+        if(shareAny){
+          shareAny.addEventListener('click', async ()=>{
+            const shareData = {
+              title,
+              text: title,
+              url
+            };
+            if(navigator.share){
+              try{
+                await navigator.share(shareData);
+              }catch(e){ /* user cancelled */ }
+            }else{
+              // Fallback: open X share
+              window.open(shareUrls.x, '_blank', 'noopener,noreferrer');
+            }
+          });
+        }
+      });
+    }
+    setupShareForPosts();
+  </script>
+</body>
+</html>
